@@ -1,141 +1,864 @@
 <!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8">
-    <title>Dekodit Apps</title>
-    <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-        h1, h2 { color: #225577; }
-        img { max-width: 100%; height: auto; margin-bottom: 20px; }
-        a { color: #1a0dab; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .section { margin-bottom: 40px; }
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dekodit Apps — Creative Camera FX & Touch Experiences</title>
+  <meta name="description" content="Dekodit apps for Android: creative camera FX simulations, visual touch experiences and casual games.">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2e;
+      --card: rgba(255,255,255,0.075);
+      --card-strong: rgba(255,255,255,0.12);
+      --text: #edf6ff;
+      --muted: #aebed0;
+      --line: rgba(255,255,255,0.14);
+      --accent: #70e1ff;
+      --accent-2: #9dffb0;
+      --warning: #ffd166;
+      --shadow: 0 18px 55px rgba(0,0,0,0.35);
+      --radius: 24px;
+    }
 
-    .games-container {
-  display: flex;
-  justify-content: space-between;  /* espacio entre ambos */
-  gap: 20px;                        /* opcional, separación */
-}
+    * { box-sizing: border-box; }
 
-.section {
-  flex: 1;                          /* que cada uno ocupe mitad */
+    html { scroll-behavior: smooth; }
 
-}
-    </style>
-  </head>
-  <body>
-    <div class="section" id="header"> <img aria-label="Página principal del sitio web"
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(112,225,255,0.26), transparent 30rem),
+        radial-gradient(circle at 85% 18%, rgba(157,255,176,0.16), transparent 26rem),
+        radial-gradient(circle at 50% 80%, rgba(255,209,102,0.10), transparent 32rem),
+        linear-gradient(180deg, #06101d 0%, #091321 48%, #050914 100%);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
 
-        class="lzy1Td" jsname="SwcDWb" role="img" src="./index_files/EmbeddedImage.png"></div>
-    <!-- PRIVACY  -->
-    <div class="section" id="privacy">
-      <h2>Privacy Policy</h2>
-      <p class="zfr3Q CDt4Ke" dir="ltr"
-   style="background-color: transparent; border-bottom: none; border-left: none; border-right: none; border-top: none; line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt; padding-bottom: 0.0pt; padding-left: 0.0pt; padding-right: 0.0pt; padding-top: 0.0pt;">
-  <span class="C9DxTc" style="color: #000000; font-family: Arial; font-weight: 400;">
-    Our apps use Google AdMob to serve advertisements. To comply with privacy regulations, we request user consent for personalized advertising where required.
-  </span>
-</p>
+    a { color: inherit; text-decoration: none; }
 
-<p class="zfr3Q CDt4Ke" dir="ltr"
-   style="background-color: transparent; border-bottom: none; border-left: none; border-right: none; border-top: none; line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt; padding-bottom: 0.0pt; padding-left: 0.0pt; padding-right: 0.0pt; padding-top: 0.0pt;">
-  <span class="C9DxTc" style="color: #000000; font-family: Arial; font-weight: 400;">
-    Some of our camera-based apps may request access to the device camera in order to display a live preview and allow the user to capture images.
-  </span>
-</p>
+    img { max-width: 100%; height: auto; display: block; }
 
-<p class="zfr3Q CDt4Ke" dir="ltr"
-   style="background-color: transparent; border-bottom: none; border-left: none; border-right: none; border-top: none; line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt; padding-bottom: 0.0pt; padding-left: 0.0pt; padding-right: 0.0pt; padding-top: 0.0pt;">
-  <span class="C9DxTc" style="color: #000000; font-family: Arial; font-weight: 400;">
-    All photos are created and stored locally on the user’s device using the system gallery. The app does not collect, store or transmit images or camera data to any external servers.
-  </span>
-</p>
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
 
-<p class="zfr3Q CDt4Ke" dir="ltr"
-   style="background-color: transparent; border-bottom: none; border-left: none; border-right: none; border-top: none; line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt; padding-bottom: 0.0pt; padding-left: 0.0pt; padding-right: 0.0pt; padding-top: 0.0pt;">
-  <span class="C9DxTc" style="color: #000000; font-family: Arial; font-weight: 400;">
-    Any sharing of images is performed through the standard system sharing features and is fully controlled by the user.
-  </span>
-</p>
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(16px);
+      background: rgba(7,17,31,0.78);
+      border-bottom: 1px solid var(--line);
+    }
 
-<p class="zfr3Q CDt4Ke" dir="ltr"
-   style="background-color: transparent; border-bottom: none; border-left: none; border-right: none; border-top: none; line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt; padding-bottom: 0.0pt; padding-left: 0.0pt; padding-right: 0.0pt; padding-top: 0.0pt;">
-  <span class="C9DxTc" style="color: #000000; font-family: Arial; font-weight: 400;">
-    Should future applications include features that require additional permissions, their purpose and usage will be clearly explained within the app and in an updated version of this privacy policy.
-  </span>
-</p>
+    .topbar-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+    }
 
-<p class="zfr3Q CDt4Ke" dir="ltr"
-   style="background-color: transparent; border-bottom: none; border-left: none; border-right: none; border-top: none; line-height: 1.38; margin-bottom: 12.0pt; margin-top: 12.0pt; padding-bottom: 0.0pt; padding-left: 0.0pt; padding-right: 0.0pt; padding-top: 0.0pt;">
-  <span class="C9DxTc" style="color: #000000; font-family: Arial; font-weight: 400;">
-    We are committed to maintaining user privacy and ensuring a safe experience for all users.
-  </span>
-</p>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
 
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav a {
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      padding: 78px 0 44px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--accent);
+      background: rgba(112,225,255,0.10);
+      border: 1px solid rgba(112,225,255,0.22);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.45rem, 6vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+      margin: 0 0 22px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      margin: 0 0 16px;
+    }
+
+    h3 {
+      font-size: 1.28rem;
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0; }
+
+    .lead {
+      color: #c8d7e8;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      max-width: 670px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      font-weight: 800;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.13);
+      border-color: rgba(255,255,255,0.30);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      border: none;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 430px;
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(112,225,255,0.18), rgba(157,255,176,0.10)),
+        rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    .hero-icons {
+      position: absolute;
+      inset: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      transform: rotate(-2deg);
+    }
+
+    .hero-icons img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      padding: 14px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.26);
+    }
+
+    .hero-floating {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 26px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(5,9,20,0.72);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(18px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.055);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 100%;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.16);
+      overflow: hidden;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-strong);
+      border-color: rgba(112,225,255,0.35);
+    }
+
+    .app-card.game-card {
+      grid-column: 1 / -1;
+      padding: 26px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(112,225,255,0.20), transparent 20rem),
+        radial-gradient(circle at 90% 20%, rgba(157,255,176,0.13), transparent 20rem),
+        var(--card);
+    }
+
+    .game-screenshots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 4px 0 2px;
+    }
+
+    .game-screenshots img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.07);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+
+    .app-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      flex: 0 0 auto;
+      padding: 8px;
+      border-radius: 26px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #dff7ff;
+      background: rgba(112,225,255,0.10);
+      border: 1px solid rgba(112,225,255,0.18);
+    }
+
+    .tag.warning {
+      color: #fff4d0;
+      background: rgba(255,209,102,0.10);
+      border-color: rgba(255,209,102,0.22);
+    }
+
+    .app-card p {
+      color: #c6d4e4;
+      flex: 1;
+    }
+
+    .app-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .app-links a {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .ghost-link {
+      color: var(--accent);
+    }
+
+    .disabled-link {
+      color: var(--muted);
+      opacity: 0.82;
+      cursor: default;
+    }
+
+    .notice {
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: rgba(255,209,102,0.10);
+      border: 1px solid rgba(255,209,102,0.22);
+      color: #fff1c3;
+      margin-bottom: 22px;
+    }
+
+    .privacy {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 24px;
+      padding: 28px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+    }
+
+    .privacy .copy {
+      display: grid;
+      gap: 14px;
+      color: #cbd8e8;
+    }
+
+    .privacy small {
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 34px 0 54px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 52px;
+      }
+
+      .hero-card { min-height: 360px; }
+
+      .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .app-card.game-card { grid-column: 1 / -1; }
+
+      .privacy { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { position: static; }
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; }
+      .hero-icons { inset: 20px; gap: 10px; }
+      .hero-floating { left: 16px; right: 16px; bottom: 16px; }
+      .stats { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .game-screenshots { grid-template-columns: 1fr; }
+      .app-card { padding: 18px; }
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 22px 0 24px;
+    }
+    
+    .screenshots img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+      background: #eef3f8;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Dekodit Apps home">
+        <img src="./index_files/dekodit.png" alt="Dekodit Apps logo">
+        <span>Dekodit Apps</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#privacy">Privacy</a>
+        <a href="#games">Games</a>
+        <a href="#camera-fx">Camera FX</a>
+        <a href="#touch-apps">Touch Apps</a>
+        <a href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">Google Play</a>
+      </nav>
     </div>
-    <!-- fila 2 juegos !!!!!!!!!!!!!!!!!  -->
-    <div class="games-container">
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/BALLOON.png"
+  </header>
 
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Balloon Blast Raffle</h2>
-        Is a colorful casual game where you combine balloons under time pressure
-        to clear levels and win rewards! </div>
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/NEON.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Neon Flame Touch</h2>
-        is a visual touch app that lets you draw glowing neon trails directly on
-        your screen, turning the whole display into a colorful neon canvas! </div>
-    </div>
-    <!-- fila 2 juegos !!!!!!!!!!!!!!!!!  -->
-    <div class="games-container">
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/RAYO.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Lightning Storm Touch</h2>
-        is a visual touch app that lets you create electric lightning bolts with
-        a single tap, filling your screen with vibrant flashes, glowing energy
-        and storm-like effects! </div>
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/NAVIDAD.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Christmas Touch</h2>
-        is a festive visual touch app that lets you create falling Christmas
-        ornaments across your screen, filling it with gently swaying snowflakes,
-        stars, and holiday magic! </div>
-    </div>
-    <!-- fila 2 juegos !!!!!!!!!!!!!!!!!  -->
-    <div class="games-container">
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/LOVE.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Love Touch</h2>
-        is a visual touch app that lets you create floating hearts with your
-        finger, filling the screen with soft motion, sparkles, and romantic
-        surprises. </div>
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/THERMAL.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Thermal Spectrum Camera FX</h2>
-        is a visual camera app that applies simulated thermal color effects to
-        your camera preview, transforming real scenes into vivid false-color
-        heat-style images for artistic and creative use. </div>
-    </div>
-    <!-- fila 2 juegos !!!!!!!!!!!!!!!!!  -->
-    <div class="games-container">
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/NIGHTVISION.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2>Night Vision Camera FX</h2>
-        is a visual camera app that lets you view and capture scenes through a
-        simulated night vision display, filling your screen with green phosphor
-        tones, scan lines, HUD elements and a retro low-resolution monitor look.</div>
-      <div class="section" id="game"> <img class="CENy8b" role="img" src="./index_files/VACIO.png"
-
-          style="width: 50%; margin: 0% 0 0% -0.000001282%">
-        <h2></h2>
+  <main id="top" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Android apps by Dekodit</div>
+        <h1 id="hero-title">Creative visual apps for camera effects, touch play and casual fun.</h1>
+        <p class="lead">
+          Explore a collection of Android apps focused on real-time camera simulations, stylized photo captures, glowing touch effects and lightweight entertainment.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">View on Google Play</a>
+          <a class="button" href="#camera-fx">Explore Camera FX</a>
+        </div>
+        <div class="stats" aria-label="Catalog summary">
+          <div class="stat"><strong>10</strong><span>camera-style visual FX</span></div>
+          <div class="stat"><strong>4</strong><span>touch visual experiences</span></div>
+          <div class="stat"><strong>1</strong><span>casual puzzle game</span></div>
+        </div>
       </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-icons">
+          <img src="./index_files/NIGHTVISION.png" alt="">
+          <img src="./index_files/BINOCULAR.png" alt="">
+          <img src="./index_files/AURA.png" alt="">
+          <img src="./index_files/THERMAL.png" alt="">
+          <img src="./index_files/SNIPER.png" alt="">
+          <img src="./index_files/GLITCH.png" alt="">
+        </div>
+        <div class="hero-floating">
+          <strong>Live camera previews. Stylized simulations. Local captures.</strong>
+          <p style="color: var(--muted); margin-top: 4px;">Effects are designed for creativity and entertainment, not professional measurement or detection.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy">
+        <div>
+          <div class="eyebrow">Privacy Policy</div>
+          <h2 id="privacy-title">Simple privacy principles</h2>
+          <small>Last updated: May 22, 2026</small>
+        </div>
+        <div class="copy">
+          <p>Our apps use Google AdMob to serve advertisements. To comply with privacy regulations, we request user consent for personalized advertising where required.</p>
+          <p>Some of our camera-based apps may request access to the device camera in order to display a live preview and allow the user to capture images.</p>
+          <p>All photos are created and stored locally on the user’s device using the system gallery. The app does not collect, store or transmit images or camera data to any external servers.</p>
+          <p>Any sharing of images is performed through the standard system sharing features and is fully controlled by the user.</p>
+          <p>Should future applications include features that require additional permissions, their purpose and usage will be clearly explained within the app and in an updated version of this privacy policy.</p>
+          <p>We are committed to maintaining user privacy and ensuring a safe experience for all users.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="games" aria-labelledby="games-title">
+      <div class="section-head">
+        <div>
+          <h2 id="games-title">Casual game</h2>
+          <p>A separate space for Dekodit games, apart from the visual FX camera and touch collections.</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-card game-card" id="balloon">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener" aria-label="Open Balloon Merge Puzzle FX on Google Play">
+              <img class="app-icon" src="./index_files/BALLOON.png" alt="Balloon Merge Puzzle FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener">Balloon Merge Puzzle FX</a></h3>
+              <div class="tag-row"><span class="tag">Casual game</span><span class="tag">Puzzle</span></div>
+            </div>
+          </div>
+            <div class="screenshots screenshots-landscape">
+              <img src="./index_files/BALLOON_SCREEN_1.jpg" alt="Balloon Merge Puzzle FX screenshot 1">
+              <img src="./index_files/BALLOON_SCREEN_2.jpg" alt="Balloon Merge Puzzle FX screenshot 2">
+              <img src="./index_files/BALLOON_SCREEN_3.jpg" alt="Balloon Merge Puzzle FX screenshot 3">
+            </div>
+          <p>Merge balloons and clear your way through vibrant puzzle levels where timing, planning and fast decisions matter. Choose tilt or tap controls and progress through handcrafted challenges.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="camera-fx" aria-labelledby="camera-fx-title">
+      <div class="section-head">
+        <div>
+          <h2 id="camera-fx-title">Camera FX collection</h2>
+          <p>Real-time visual simulations that transform the normal camera preview into creative HUDs, false-color looks, retro displays and stylized captures.</p>
+        </div>
+      </div>
+
+
+      <div class="apps-grid">
+        <article class="app-card" id="night-vision">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener" aria-label="Open Night Vision Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/NIGHTVISION.png" alt="Night Vision Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener">Night Vision Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Reactive HUD</span></div>
+            </div>
+          </div>
+          <p>Turns your camera preview into a night-vision-inspired visual effect with false-color palettes, scan lines, reactive HUD overlays, motion scanner styling and sound effects. It is a visual simulation, not real night vision.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="binocular">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener" aria-label="Open Tactical Binocular Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/BINOCULAR.png" alt="Tactical Binocular Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener">Tactical Binocular Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Binocular HUD</span></div>
+            </div>
+          </div>
+          <p>Transforms your camera into a simulated tactical binocular view with zoom, optical effects, binocular mask, HUD overlay, compass, inclinometer and multiple visual modes including normal, tactical, night-vision-style and thermal-style looks.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="aura">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener" aria-label="Open Aura Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/AURA.png" alt="Aura Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener">Aura Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Glow</span></div>
+            </div>
+          </div>
+          <p>Adds stylized aura and energy halo effects around objects in the live camera preview, with colorful palettes, motion-reactive visuals, pseudo-scanner HUD readings and sci-fi sound. It does not detect real energies or auras.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="thermal">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.thermalspecturmcamerafx" target="_blank" rel="noopener" aria-label="Open Thermal Spectrum Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/THERMAL.png" alt="Thermal Spectrum Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.thermalspecturmcamerafx" target="_blank" rel="noopener">Thermal Spectrum Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">False color</span></div>
+            </div>
+          </div>
+          <p>Applies simulated thermal-style color mapping, HUD graphics, color scales, highlight markers and reactive sounds to the normal camera image. It does not measure temperature or create real thermal images.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.thermalspecturmcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="sniper">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener" aria-label="Open Sniper Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/SNIPER.png" alt="Sniper Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener">Sniper Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Scope</span></div>
+            </div>
+          </div>
+          <p>Creates a simulated rifle-scope camera view with zoom, reticle styles, lens distortion, reflections, stability movement and an optional visual laser dot. It is not a real targeting or aiming system.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="radiation">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener" aria-label="Open Radiation Hazzard Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/RADIATION.png" alt="Radiation Hazzard Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener">Radiation Hazzard Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Sci-fi</span></div>
+            </div>
+          </div>
+          <p>Turns the camera preview into a dramatic radioactive-style visual simulation with glow halos, particles, pulse waves, HUD overlays and Geiger-counter-inspired sound. It does not detect or measure real radiation.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="vintage">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener" aria-label="Open Vintage Movie Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/VINTAGE.png" alt="Vintage Movie Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener">Vintage Movie Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Retro film</span></div>
+            </div>
+          </div>
+          <p>Transforms your camera into a vintage silent-film style view with grain, sepia and black-and-white palettes, film burn, vertical roll, projection jumps and intertitle-inspired effects.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="glitch">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener" aria-label="Open Glitch Retro TV Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/GLITCH.png" alt="Glitch Retro TV Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener">Glitch Retro TV Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">CRT</span></div>
+            </div>
+          </div>
+          <p>Simulates a malfunctioning retro television with analog sync errors, tracking glitches, scanlines, noise, signal loss, ghosting and CRT-style distortion for creative photos.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="comic">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener" aria-label="Open Comic Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/COMIC.png" alt="Comic Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener">Comic Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Comic art</span></div>
+            </div>
+          </div>
+          <p>Renders the camera preview with comic-book styling: bold ink outlines, flat colors, halftone print effects, preset comic looks and editable speech bubbles.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="campaign">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener" aria-label="Open Campaign Style Camera FX on Google Play">
+              <img class="app-icon" src="./index_files/CAMPAIGN.png" alt="Campaign Style Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener">Campaign Style Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Poster</span></div>
+            </div>
+          </div>
+          <p>Creates bold poster-style camera visuals using high-contrast palettes, clean frames and editable typography inspired by campaign posters and graphic design layouts.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="touch-apps" aria-labelledby="touch-title">
+      <div class="section-head">
+        <div>
+          <h2 id="touch-title">Touch visual experiences</h2>
+          <p>Simple interactive apps designed for instant visual feedback, relaxing effects and playful screen interactions.</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-card" id="lightning">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener" aria-label="Open Lightning Storm Touch on Google Play">
+              <img class="app-icon" src="./index_files/RAYO.png" alt="Lightning Storm Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener">Lightning Storm Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Electric</span></div>
+            </div>
+          </div>
+          <p>Tap the screen to create glowing lightning bolts with thunder, flashes, electric animations and customizable storm styles.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="neon">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener" aria-label="Open Neon Flame Touch on Google Play">
+              <img class="app-icon" src="./index_files/NEON.png" alt="Neon Flame Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener">Neon Flame Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Neon</span></div>
+            </div>
+          </div>
+          <p>Draw glowing neon strokes directly on the screen, adjust colors and glow, and turn quick finger gestures into light trails.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="love">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener" aria-label="Open Valentine’s Day Love Touch on Google Play">
+              <img class="app-icon" src="./index_files/LOVE.png" alt="Valentine’s Day Love Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener">Valentine’s Day Love Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Hearts</span></div>
+            </div>
+          </div>
+          <p>Drag your finger to release floating hearts, sparkles and soft romantic motion, with surprise effects when hearts are tapped.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="christmas">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener" aria-label="Open Christmas Touch on Google Play">
+              <img class="app-icon" src="./index_files/NAVIDAD.png" alt="Christmas Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener">Christmas Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Festive</span></div>
+            </div>
+          </div>
+          <p>Create falling Christmas decorations, snowflakes, stars, gifts and sparkles with smooth festive motion and gentle bell sounds.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="page footer-inner">
+      <span>© 2026 Dekodit Apps. All rights reserved.</span>
+      <span><a href="mailto:dekodit.app@gmail.com">dekodit.app@gmail.com</a> · <a href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">Google Play developer page</a></span>
     </div>
-  </body>
+  </footer>
+</body>
 </html>
