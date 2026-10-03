@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dekodit Apps — Creative Camera FX & Touch Experiences</title>
-  <meta name="description" content="Dekodit apps for Android: creative camera FX simulations, visual touch experiences and casual games.">
+  <title>Dekodit Apps — Android Games, Camera FX & Weather</title>
+  <meta name="description" content="Dekodit apps for Android: arcade and puzzle games, live face effects, creative camera filters, weather forecasts and touch experiences.">
   <style>
     :root {
       --bg: #07111f;
@@ -499,9 +499,42 @@
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
       background: #eef3f8;
     }
+
+/* Catalog refresh — keep the page self-contained and usable without JavaScript. */
+:root { --bg:#101216; --text:#f6f4ed; --muted:#b1b4bb; --accent:#d5ef82; --accent-2:#b8db58; --radius:22px; }
+body { background: radial-gradient(ellipse at 85% 0%,#253224 0,transparent 38rem),#101216; }
+.topbar { background:rgba(16,18,22,.94); }
+.brand img { width:46px;height:46px;background:none; }
+.hero { grid-template-columns:1fr 1.05fr; padding:72px 0 64px; }
+h1 { font-size:clamp(3rem,5.8vw,5.5rem);line-height:1.04;letter-spacing:-.055em; }
+.eyebrow { background:transparent;border:0;padding:0;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem; }
+.hero-card.gamma-hero { display:block;min-height:430px;background:#17251a; }
+.gamma-hero::before { display:none; }
+.gamma-hero>img { width:100%;height:430px;object-fit:cover; }
+.hero-floating { background:rgba(12,18,14,.91); }
+.hero-floating h2 { margin:12px 0 8px;font-size:2rem; }
+.stats { gap:8px; }.stat { padding:14px 10px;background:none;border:0;border-left:1px solid var(--line);border-radius:0; }.stat strong { color:var(--accent); }
+section { scroll-margin-top:100px; }.section-head { margin-bottom:30px; }
+.app-card { background:#1a1d22;box-shadow:none; }.app-card:hover { background:#20242a;border-color:#718448; }
+.app-icon { width:76px;height:76px;padding:0;border-radius:18px;background:none;border:0; }
+.app-links .button { border-radius:12px;font-size:.85rem; }
+.tag { color:#d5ef82;background:#283124;border-color:#3a472e;font-size:.7rem; }
+.app-card.game-card { grid-column:auto;padding:22px;background:#1a1d22; }
+.screenshots { gap:8px;margin:0; }.screenshots img { border-radius:10px;object-fit:contain;background:#101216; }
+.weather-layout { display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center; }
+.weather-preview { display:flex;justify-content:center;gap:18px;padding:24px;border-radius:24px;background:#202b36;overflow:hidden; }
+.weather-preview img { width:calc(50% - 9px);max-height:380px;object-fit:contain;border-radius:14px; }
+.privacy { background:#15181d; }.privacy .eyebrow { color:var(--muted); }
+a:focus-visible { outline:3px solid var(--accent);outline-offset:5px; }
+.skip-link { position:absolute;top:-100px;left:16px;z-index:20;padding:12px;background:#d5ef82;color:#101216; }.skip-link:focus { top:12px; }
+@media(max-width:900px) { .hero { grid-template-columns:1fr; }.hero-card.gamma-hero,.gamma-hero>img { min-height:0;height:380px; }.nav { gap:3px; } }
+@media(max-width:640px) { .hero { padding:38px 0 24px;gap:28px; }.stats { grid-template-columns:repeat(3,1fr); }.stat span { font-size:.75rem; }.hero-card.gamma-hero,.gamma-hero>img { height:330px; }.weather-layout { grid-template-columns:1fr; }.screenshots { grid-template-columns:repeat(3,1fr); }.app-top { align-items:flex-start; }h3 { overflow-wrap:anywhere; }.nav a { padding:8px; }section { padding:34px 0; }.privacy { padding:22px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }* { transition:none!important; } }
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#games">Skip to apps</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="Dekodit Apps home">
@@ -509,10 +542,10 @@
         <span>Dekodit Apps</span>
       </a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#privacy">Privacy</a>
+        
         <a href="#games">Games</a>
         <a href="#camera-fx">Camera FX</a>
-        <a href="#touch-apps">Touch Apps</a>
+        <a href="#weather">Weather</a><a href="#touch-apps">Touch Apps</a><a href="#privacy">Privacy</a>
         <a href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">Google Play</a>
       </nav>
     </div>
@@ -522,34 +555,292 @@
     <section class="hero" aria-labelledby="hero-title">
       <div>
         <div class="eyebrow">Android apps by Dekodit</div>
-        <h1 id="hero-title">Creative visual apps for camera effects, touch play and casual fun.</h1>
+        <h1 id="hero-title">A little play.<br>A lot of possibility.</h1>
         <p class="lead">
-          Explore a collection of Android apps focused on real-time camera simulations, stylized photo captures, glowing touch effects and lightweight entertainment.
+          Games to get lost in. Camera effects to make your own. Weather at a glance. Discover the Android collection from Dekodit.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">View on Google Play</a>
           <a class="button" href="#camera-fx">Explore Camera FX</a>
         </div>
         <div class="stats" aria-label="Catalog summary">
-          <div class="stat"><strong>10</strong><span>camera-style visual FX</span></div>
+          <div class="stat"><strong>11</strong><span>camera & face FX apps</span></div>
           <div class="stat"><strong>4</strong><span>touch visual experiences</span></div>
-          <div class="stat"><strong>1</strong><span>casual puzzle game</span></div>
+          <div class="stat"><strong>2</strong><span>arcade & puzzle games</span></div>
         </div>
       </div>
 
-      <div class="hero-card" aria-hidden="true">
-        <div class="hero-icons">
-          <img src="./index_files/NIGHTVISION.png" alt="">
-          <img src="./index_files/BINOCULAR.png" alt="">
-          <img src="./index_files/AURA.png" alt="">
-          <img src="./index_files/THERMAL.png" alt="">
-          <img src="./index_files/SNIPER.png" alt="">
-          <img src="./index_files/GLITCH.png" alt="">
+      <a class="hero-card gamma-hero" href="#gamma" aria-label="Explore Gamma Project: AI Gone Wild">
+        <img src="./index_files/GAMMA_SCREEN_1.jpg" alt="Gamma Project industrial arcade world">
+        <div class="hero-floating"><span class="tag">Featured game</span><h2>Gamma Project</h2><p>The factory AI has gone wild. Ready to take it on? <span aria-hidden="true">↗</span></p></div>
+      </a>
+    </section>
+
+
+
+
+
+    <section id="games" aria-labelledby="games-title">
+      <div class="section-head">
+        <div>
+          <h2 id="games-title">Find your next challenge.</h2>
+          <p>Arcade action or a colorful puzzle. Pick your pace and jump in.</p>
         </div>
-        <div class="hero-floating">
-          <strong>Live camera previews. Stylized simulations. Local captures.</strong>
-          <p style="color: var(--muted); margin-top: 4px;">Effects are designed for creativity and entertainment, not professional measurement or detection.</p>
+      </div>
+
+      <div class="apps-grid"><article class="app-card game-card" id="gamma"><div class="app-top"><img class="app-icon" loading="lazy" src="./index_files/GAMMA.png" alt="Gamma Project: AI Gone Wild icon"><div><h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.gammaproject" target="_blank" rel="noopener">Gamma Project: AI Gone Wild</a></h3><div class="tag-row"><span class="tag">Arcade action</span><span class="tag">100 sectors</span><span class="tag">Survival</span></div></div></div> <div class="screenshots"><img loading="lazy" src="./index_files/GAMMA_SCREEN_1.jpg" alt="Gamma Project: AI Gone Wild — gameplay screenshot 1"><img loading="lazy" src="./index_files/GAMMA_SCREEN_2.jpg" alt="Gamma Project: AI Gone Wild — gameplay screenshot 2"><img loading="lazy" src="./index_files/GAMMA_SCREEN_3.jpg" alt="Gamma Project: AI Gone Wild — gameplay screenshot 3"></div><p>Take on relentless robots in a hostile industrial complex. Explore 100 handcrafted sectors, unlock weapons and turn dangerous machinery into explosive chain reactions. Keep the fight going in Survival Mode.</p><div class="app-links"><a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.gammaproject" target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a></div></article>
+        <article class="app-card game-card" id="balloon">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener" aria-label="Open Balloon Fusion Puzzle on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/BALLOON.png" alt="Balloon Fusion Puzzle icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener">Balloon Fusion Puzzle</a></h3>
+              <div class="tag-row"><span class="tag">Casual game</span><span class="tag">Puzzle</span></div>
+            </div>
+          </div>
+            <div class="screenshots screenshots-landscape">
+              <img src="./index_files/BALLOON_SCREEN_1.jpg" alt="Balloon Fusion Puzzle screenshot 1">
+              <img src="./index_files/BALLOON_SCREEN_2.jpg" alt="Balloon Fusion Puzzle screenshot 2">
+              <img src="./index_files/BALLOON_SCREEN_3.jpg" alt="Balloon Fusion Puzzle screenshot 3">
+            </div>
+          <p>Merge balloons and clear your way through vibrant puzzle levels where timing, planning and fast decisions matter. Choose tilt or tap controls and progress through handcrafted challenges.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="camera-fx" aria-labelledby="camera-fx-title">
+      <div class="section-head">
+        <div>
+          <h2 id="camera-fx-title">Camera FX collection</h2>
+          <p>Live masks, expressive cartoon faces and distinctive camera filters. Choose a face effect or explore retro, comic and sci-fi styles.</p>
         </div>
+      </div>
+
+
+      <div class="apps-grid"><article class="app-card " id="face-mask"><div class="app-top"><img class="app-icon" loading="lazy" src="./index_files/MASK.png" alt="Face Mask Camera FX icon"><div><h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.facemaskcamerafx" target="_blank" rel="noopener">Face Mask Camera FX</a></h3><div class="tag-row"><span class="tag">Face FX</span><span class="tag">Reactive masks</span></div></div></div><p>Become an animal, a robot or a fantasy character with live masks that follow your face and react to eye and mouth gestures. Capture photos and record videos with the complete effect applied.</p><div class="app-links"><a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.facemaskcamerafx" target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a></div></article><article class="app-card " id="funny-face"><div class="app-top"><img class="app-icon" loading="lazy" src="./index_files/FUNNY.png" alt="Funny Face Camera FX icon"><div><h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.funnyfacecamerafx" target="_blank" rel="noopener">Funny Face Camera FX</a></h3><div class="tag-row"><span class="tag">Face FX</span><span class="tag">Cartoon stickers</span></div></div></div><p>Mix cartoon eyes, noses, mouths and accessories into your own funny face. Try presets or random combinations, watch them react to your expressions and capture the result.</p><div class="app-links"><a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.funnyfacecamerafx" target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a></div></article>
+        <article class="app-card" id="night-vision">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener" aria-label="Open Night Vision Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/NIGHTVISION.png" alt="Night Vision Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener">Night Vision Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Reactive HUD</span></div>
+            </div>
+          </div>
+          <p>Turns your camera preview into a night-vision-inspired visual effect with false-color palettes, scan lines, reactive HUD overlays, motion scanner styling and sound effects. It is a visual simulation, not real night vision.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="binocular">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener" aria-label="Open Tactical Effects Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/BINOCULAR.png" alt="Tactical Effects Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener">Tactical Effects Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Decorative HUD</span></div>
+            </div>
+          </div>
+          <p>Add stylized color filters, decorative HUD overlays, optical reflections and lens effects to the live camera view. Capture photos or record silent videos, with zoom, focus, brightness and contrast controls where supported. HUD graphics are decorative and do not perform physical measurements.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="aura">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener" aria-label="Open Aura Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/AURA.png" alt="Aura Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener">Aura Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Glow</span></div>
+            </div>
+          </div>
+          <p>Adds stylized aura and energy halo effects around objects in the live camera preview, with colorful palettes, motion-reactive visuals, pseudo-scanner HUD readings and sci-fi sound. It does not detect real energies or auras.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="sniper">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener" aria-label="Open Sniper Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/SNIPER.png" alt="Sniper Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener">Sniper Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Scope</span></div>
+            </div>
+          </div>
+          <p>Creates a simulated rifle-scope camera view with zoom, reticle styles, lens distortion, reflections, stability movement and an optional visual laser dot. It is not a real targeting or aiming system.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="radiation">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener" aria-label="Open Radiation Hazzard Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/RADIATION.png" alt="Radiation Hazzard Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener">Radiation Hazzard Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Sci-fi</span></div>
+            </div>
+          </div>
+          <p>Turns the camera preview into a dramatic radioactive-style visual simulation with glow halos, particles, pulse waves, HUD overlays and Geiger-counter-inspired sound. It does not detect or measure real radiation.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="vintage">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener" aria-label="Open Vintage Movie Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/VINTAGE.png" alt="Vintage Movie Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener">Vintage Movie Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Retro film</span></div>
+            </div>
+          </div>
+          <p>Transforms your camera into a vintage silent-film style view with grain, sepia and black-and-white palettes, film burn, vertical roll, projection jumps and intertitle-inspired effects.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="glitch">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener" aria-label="Open Glitch Retro TV Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/GLITCH.png" alt="Glitch Retro TV Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener">Glitch Retro TV Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">CRT</span></div>
+            </div>
+          </div>
+          <p>Simulates a malfunctioning retro television with analog sync errors, tracking glitches, scanlines, noise, signal loss, ghosting and CRT-style distortion for creative photos.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="comic">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener" aria-label="Open Comic Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/COMIC.png" alt="Comic Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener">Comic Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Comic art</span></div>
+            </div>
+          </div>
+          <p>Renders the camera preview with comic-book styling: bold ink outlines, flat colors, halftone print effects, preset comic looks and editable speech bubbles.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="campaign">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener" aria-label="Open Campaign Style Camera FX on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/CAMPAIGN.png" alt="Campaign Style Camera FX icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener">Campaign Style Camera FX</a></h3>
+              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Poster</span></div>
+            </div>
+          </div>
+          <p>Creates bold poster-style camera visuals using high-contrast palettes, clean frames and editable typography inspired by campaign posters and graphic design layouts.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="weather" aria-labelledby="weather-title"><div class="section-head"><div><div class="eyebrow">Everyday essentials</div><h2 id="weather-title">Your forecast. A little friend.</h2><p>A dedicated home for weather, beyond the FX collection.</p></div></div><div class="weather-layout"><article class="app-card " id="simple-weather"><div class="app-top"><img class="app-icon" loading="lazy" src="./index_files/WEATHER.png" alt="Simple Weather icon"><div><h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.simpleweather" target="_blank" rel="noopener">Simple Weather</a></h3><div class="tag-row"><span class="tag">Weather</span><span class="tag">United States & Spain</span></div></div></div><p>Available in the United States and Spain, with localized store listings for each country. Get clear forecasts with temperature, rain probability, wind and the days ahead. Search for a place, save favorites and choose an optional animated pet that reacts to the forecast. Location access is optional.</p><div class="app-links"><a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.simpleweather" target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a></div></article><div class="weather-preview"><img loading="lazy" src="./index_files/WEATHER_SCREEN_1.jpg" alt="Simple Weather forecast with animated weather pet"><img loading="lazy" src="./index_files/WEATHER_SCREEN_2.jpg" alt="Simple Weather forecast interface"></div></div></section>
+    <section id="touch-apps" aria-labelledby="touch-title">
+      <div class="section-head">
+        <div>
+          <h2 id="touch-title">Touch visual experiences</h2>
+          <p>Simple interactive apps designed for instant visual feedback, relaxing effects and playful screen interactions.</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-card" id="lightning">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener" aria-label="Open Lightning Storm Touch on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/RAYO.png" alt="Lightning Storm Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener">Lightning Storm Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Electric</span></div>
+            </div>
+          </div>
+          <p>Tap the screen to create glowing lightning bolts with thunder, flashes, electric animations and customizable storm styles.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="neon">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener" aria-label="Open Neon Flame Touch on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/NEON.png" alt="Neon Flame Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener">Neon Flame Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Neon</span></div>
+            </div>
+          </div>
+          <p>Draw glowing neon strokes directly on the screen, adjust colors and glow, and turn quick finger gestures into light trails.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="love">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener" aria-label="Open Valentine’s Day Love Touch on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/LOVE.png" alt="Valentine’s Day Love Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener">Valentine’s Day Love Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Hearts</span></div>
+            </div>
+          </div>
+          <p>Drag your finger to release floating hearts, sparkles and soft romantic motion, with surprise effects when hearts are tapped.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
+
+        <article class="app-card" id="christmas">
+          <div class="app-top">
+            <a href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener" aria-label="Open Christmas Touch on Google Play">
+              <img class="app-icon" loading="lazy" src="./index_files/NAVIDAD.png" alt="Christmas Touch icon">
+            </a>
+            <div>
+              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener">Christmas Touch</a></h3>
+              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Festive</span></div>
+            </div>
+          </div>
+          <p>Create falling Christmas decorations, snowflakes, stars, gifts and sparkles with smooth festive motion and gentle bell sounds.</p>
+          <div class="app-links">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener">Get it on Google Play</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -568,287 +859,6 @@
           <p>Should future applications include features that require additional permissions, their purpose and usage will be clearly explained within the app and in an updated version of this privacy policy.</p>
           <p>We are committed to maintaining user privacy and ensuring a safe experience for all users.</p>
         </div>
-      </div>
-    </section>
-
-
-
-    <section id="games" aria-labelledby="games-title">
-      <div class="section-head">
-        <div>
-          <h2 id="games-title">Casual game</h2>
-          <p>A separate space for Dekodit games, apart from the visual FX camera and touch collections.</p>
-        </div>
-      </div>
-
-      <div class="apps-grid">
-        <article class="app-card game-card" id="balloon">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener" aria-label="Open Balloon Merge Puzzle FX on Google Play">
-              <img class="app-icon" src="./index_files/BALLOON.png" alt="Balloon Merge Puzzle FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener">Balloon Merge Puzzle FX</a></h3>
-              <div class="tag-row"><span class="tag">Casual game</span><span class="tag">Puzzle</span></div>
-            </div>
-          </div>
-            <div class="screenshots screenshots-landscape">
-              <img src="./index_files/BALLOON_SCREEN_1.jpg" alt="Balloon Merge Puzzle FX screenshot 1">
-              <img src="./index_files/BALLOON_SCREEN_2.jpg" alt="Balloon Merge Puzzle FX screenshot 2">
-              <img src="./index_files/BALLOON_SCREEN_3.jpg" alt="Balloon Merge Puzzle FX screenshot 3">
-            </div>
-          <p>Merge balloons and clear your way through vibrant puzzle levels where timing, planning and fast decisions matter. Choose tilt or tap controls and progress through handcrafted challenges.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.ballonblastraffle" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="camera-fx" aria-labelledby="camera-fx-title">
-      <div class="section-head">
-        <div>
-          <h2 id="camera-fx-title">Camera FX collection</h2>
-          <p>Real-time visual simulations that transform the normal camera preview into creative HUDs, false-color looks, retro displays and stylized captures.</p>
-        </div>
-      </div>
-
-
-      <div class="apps-grid">
-        <article class="app-card" id="night-vision">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener" aria-label="Open Night Vision Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/NIGHTVISION.png" alt="Night Vision Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener">Night Vision Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Reactive HUD</span></div>
-            </div>
-          </div>
-          <p>Turns your camera preview into a night-vision-inspired visual effect with false-color palettes, scan lines, reactive HUD overlays, motion scanner styling and sound effects. It is a visual simulation, not real night vision.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.nightvisioncamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="binocular">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener" aria-label="Open Tactical Binocular Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/BINOCULAR.png" alt="Tactical Binocular Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener">Tactical Binocular Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Binocular HUD</span></div>
-            </div>
-          </div>
-          <p>Transforms your camera into a simulated tactical binocular view with zoom, optical effects, binocular mask, HUD overlay, compass, inclinometer and multiple visual modes including normal, tactical, night-vision-style and thermal-style looks.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.tacticalbinocularcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="aura">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener" aria-label="Open Aura Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/AURA.png" alt="Aura Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener">Aura Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Glow</span></div>
-            </div>
-          </div>
-          <p>Adds stylized aura and energy halo effects around objects in the live camera preview, with colorful palettes, motion-reactive visuals, pseudo-scanner HUD readings and sci-fi sound. It does not detect real energies or auras.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.auracamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="thermal">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.thermalspecturmcamerafx" target="_blank" rel="noopener" aria-label="Open Thermal Spectrum Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/THERMAL.png" alt="Thermal Spectrum Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.thermalspecturmcamerafx" target="_blank" rel="noopener">Thermal Spectrum Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">False color</span></div>
-            </div>
-          </div>
-          <p>Applies simulated thermal-style color mapping, HUD graphics, color scales, highlight markers and reactive sounds to the normal camera image. It does not measure temperature or create real thermal images.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.thermalspecturmcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="sniper">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener" aria-label="Open Sniper Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/SNIPER.png" alt="Sniper Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener">Sniper Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Scope</span></div>
-            </div>
-          </div>
-          <p>Creates a simulated rifle-scope camera view with zoom, reticle styles, lens distortion, reflections, stability movement and an optional visual laser dot. It is not a real targeting or aiming system.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.snipercamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="radiation">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener" aria-label="Open Radiation Hazzard Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/RADIATION.png" alt="Radiation Hazzard Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener">Radiation Hazzard Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Sci-fi</span></div>
-            </div>
-          </div>
-          <p>Turns the camera preview into a dramatic radioactive-style visual simulation with glow halos, particles, pulse waves, HUD overlays and Geiger-counter-inspired sound. It does not detect or measure real radiation.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.radiationhazardcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="vintage">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener" aria-label="Open Vintage Movie Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/VINTAGE.png" alt="Vintage Movie Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener">Vintage Movie Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Retro film</span></div>
-            </div>
-          </div>
-          <p>Transforms your camera into a vintage silent-film style view with grain, sepia and black-and-white palettes, film burn, vertical roll, projection jumps and intertitle-inspired effects.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.vintagemoviecamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="glitch">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener" aria-label="Open Glitch Retro TV Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/GLITCH.png" alt="Glitch Retro TV Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener">Glitch Retro TV Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">CRT</span></div>
-            </div>
-          </div>
-          <p>Simulates a malfunctioning retro television with analog sync errors, tracking glitches, scanlines, noise, signal loss, ghosting and CRT-style distortion for creative photos.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.glitchretrotvcamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="comic">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener" aria-label="Open Comic Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/COMIC.png" alt="Comic Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener">Comic Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Comic art</span></div>
-            </div>
-          </div>
-          <p>Renders the camera preview with comic-book styling: bold ink outlines, flat colors, halftone print effects, preset comic looks and editable speech bubbles.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.comiccamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="campaign">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener" aria-label="Open Campaign Style Camera FX on Google Play">
-              <img class="app-icon" src="./index_files/CAMPAIGN.png" alt="Campaign Style Camera FX icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener">Campaign Style Camera FX</a></h3>
-              <div class="tag-row"><span class="tag">Camera FX</span><span class="tag">Poster</span></div>
-            </div>
-          </div>
-          <p>Creates bold poster-style camera visuals using high-contrast palettes, clean frames and editable typography inspired by campaign posters and graphic design layouts.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.campaignstylecamerafx" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="touch-apps" aria-labelledby="touch-title">
-      <div class="section-head">
-        <div>
-          <h2 id="touch-title">Touch visual experiences</h2>
-          <p>Simple interactive apps designed for instant visual feedback, relaxing effects and playful screen interactions.</p>
-        </div>
-      </div>
-
-      <div class="apps-grid">
-        <article class="app-card" id="lightning">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener" aria-label="Open Lightning Storm Touch on Google Play">
-              <img class="app-icon" src="./index_files/RAYO.png" alt="Lightning Storm Touch icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener">Lightning Storm Touch</a></h3>
-              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Electric</span></div>
-            </div>
-          </div>
-          <p>Tap the screen to create glowing lightning bolts with thunder, flashes, electric animations and customizable storm styles.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.lightningstormtouch" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="neon">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener" aria-label="Open Neon Flame Touch on Google Play">
-              <img class="app-icon" src="./index_files/NEON.png" alt="Neon Flame Touch icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener">Neon Flame Touch</a></h3>
-              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Neon</span></div>
-            </div>
-          </div>
-          <p>Draw glowing neon strokes directly on the screen, adjust colors and glow, and turn quick finger gestures into light trails.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.neonflametouch" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="love">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener" aria-label="Open Valentine’s Day Love Touch on Google Play">
-              <img class="app-icon" src="./index_files/LOVE.png" alt="Valentine’s Day Love Touch icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener">Valentine’s Day Love Touch</a></h3>
-              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Hearts</span></div>
-            </div>
-          </div>
-          <p>Drag your finger to release floating hearts, sparkles and soft romantic motion, with surprise effects when hearts are tapped.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.lovetouch" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
-
-        <article class="app-card" id="christmas">
-          <div class="app-top">
-            <a href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener" aria-label="Open Christmas Touch on Google Play">
-              <img class="app-icon" src="./index_files/NAVIDAD.png" alt="Christmas Touch icon">
-            </a>
-            <div>
-              <h3><a href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener">Christmas Touch</a></h3>
-              <div class="tag-row"><span class="tag">Touch</span><span class="tag">Festive</span></div>
-            </div>
-          </div>
-          <p>Create falling Christmas decorations, snowflakes, stars, gifts and sparkles with smooth festive motion and gentle bell sounds.</p>
-          <div class="app-links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.dekodit.christmastouch" target="_blank" rel="noopener">Get it on Google Play</a>
-          </div>
-        </article>
       </div>
     </section>
 
