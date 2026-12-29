@@ -24,6 +24,7 @@
     * { box-sizing: border-box; }
 
     html { scroll-behavior: smooth; }
+    html:has(#terminos:target) { scroll-behavior: auto; }
 
     body {
       margin: 0;
@@ -416,7 +417,7 @@
       margin-bottom: 22px;
     }
 
-    .privacy {
+    .policy-panel {
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
       gap: 24px;
@@ -426,14 +427,19 @@
       border: 1px solid var(--line);
     }
 
-    .privacy .copy {
+    .policy-panel .copy {
       display: grid;
       gap: 14px;
       color: #cbd8e8;
     }
 
-    .privacy small {
+    .policy-panel small {
       color: var(--muted);
+    }
+
+    #terminos .copy a {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
     .footer {
@@ -468,7 +474,7 @@
 
       .app-card.game-card { grid-column: 1 / -1; }
 
-      .privacy { grid-template-columns: 1fr; }
+      .policy-panel { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -524,11 +530,11 @@ section { scroll-margin-top:100px; }.section-head { margin-bottom:30px; }
 .weather-layout { display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center; }
 .weather-preview { display:flex;justify-content:center;gap:18px;padding:24px;border-radius:24px;background:#202b36;overflow:hidden; }
 .weather-preview img { width:calc(50% - 9px);max-height:380px;object-fit:contain;border-radius:14px; }
-.privacy { background:#15181d; }.privacy .eyebrow { color:var(--muted); }
+.policy-panel { background:#15181d; }.policy-panel .eyebrow { color:var(--muted); }
 a:focus-visible { outline:3px solid var(--accent);outline-offset:5px; }
 .skip-link { position:absolute;top:-100px;left:16px;z-index:20;padding:12px;background:#d5ef82;color:#101216; }.skip-link:focus { top:12px; }
 @media(max-width:900px) { .hero { grid-template-columns:1fr; }.hero-card.gamma-hero,.gamma-hero>img { min-height:0;height:380px; }.nav { gap:3px; } }
-@media(max-width:640px) { .hero { padding:38px 0 24px;gap:28px; }.stats { grid-template-columns:repeat(3,1fr); }.stat span { font-size:.75rem; }.hero-card.gamma-hero,.gamma-hero>img { height:330px; }.weather-layout { grid-template-columns:1fr; }.screenshots { grid-template-columns:repeat(3,1fr); }.app-top { align-items:flex-start; }h3 { overflow-wrap:anywhere; }.nav a { padding:8px; }section { padding:34px 0; }.privacy { padding:22px; } }
+@media(max-width:640px) { .hero { padding:38px 0 24px;gap:28px; }.stats { grid-template-columns:repeat(3,1fr); }.stat span { font-size:.75rem; }.hero-card.gamma-hero,.gamma-hero>img { height:330px; }.weather-layout { grid-template-columns:1fr; }.screenshots { grid-template-columns:repeat(3,1fr); }.app-top { align-items:flex-start; }h3 { overflow-wrap:anywhere; }.nav a { padding:8px; }section { padding:34px 0; }.policy-panel { padding:22px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }* { transition:none!important; } }
 
   </style>
@@ -857,7 +863,7 @@ a:focus-visible { outline:3px solid var(--accent);outline-offset:5px; }
     </section>
 
     <section id="privacy" aria-labelledby="privacy-title">
-      <div class="privacy">
+      <div class="policy-panel">
         <div>
           <div class="eyebrow">Privacy Policy</div>
           <h2 id="privacy-title">Simple privacy principles</h2>
@@ -876,12 +882,29 @@ a:focus-visible { outline:3px solid var(--accent);outline-offset:5px; }
       </div>
     </section>
 
+    <section id="terminos" aria-labelledby="terminos-title">
+      <div class="policy-panel">
+        <div>
+          <h2 id="terminos-title">Terms of Service</h2>
+          <small>Last updated: December 29, 2026</small>
+        </div>
+        <div class="copy">
+          <p><strong>About these terms.</strong> These terms apply to all Android apps published by Dekodit on Google Play, including apps we publish after the date shown above. If an app has additional terms, we will make them available separately. For questions about these terms or support with an app, contact us at <a href="mailto:dekodit.app@gmail.com">dekodit.app@gmail.com</a>.</p>
+          <p><a href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">View Dekodit apps on Google Play</a></p>
+          <p><strong>Using the apps.</strong> You may install and use the apps for personal use in accordance with these terms and the applicable Google Play rules. Please use the apps lawfully and respect the rights of others, including when you create or share photos or videos.</p>
+          <p><strong>Advertising and third-party services.</strong> Some apps display ads or use third-party services. If you follow an ad or use a linked service, that service may have its own terms and privacy policy. See our <a href="#privacy">Privacy Policy</a> for information about how the apps handle personal data.</p>
+          <p><strong>Updates and compatibility.</strong> We may update the apps to fix issues, improve features, or maintain compatibility. Some features depend on your device, Android version, permissions, or internet connection.</p>
+          <p><strong>Consumer rights.</strong> Nothing in these terms limits any rights or remedies you have under applicable consumer protection law.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
     <div class="page footer-inner">
       <span>© 2026 Dekodit Apps. All rights reserved.</span>
-      <span><a href="mailto:dekodit.app@gmail.com">dekodit.app@gmail.com</a> · <a href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">Google Play developer page</a></span>
+      <span><a href="#terminos">Terms of Service</a> · <a href="mailto:dekodit.app@gmail.com">dekodit.app@gmail.com</a> · <a href="https://play.google.com/store/apps/developer?id=dekodit" target="_blank" rel="noopener">Google Play developer page</a></span>
     </div>
   </footer>
 </body>
